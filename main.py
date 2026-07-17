@@ -1,12 +1,15 @@
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
 
+import shopee_auth
 
 app = FastAPI(
     title="Vercel + FastAPI",
     description="Vercel + FastAPI",
     version="1.0.0",
 )
+
+app.include_router(shopee_auth.router)
 
 
 @app.get("/api/data")
